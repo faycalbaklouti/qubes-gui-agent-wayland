@@ -71,6 +71,8 @@ retry:;
 		         QUBES_MIN(size + 0xFF, (size_t)MAX_CLIPBOARD_MESSAGE_SIZE + 1))))
 			goto done;
 		assert(ptr == (char *)clipboard_data->data + size);
+		/* wl_array_add() counts the new space as data; only read() fills it */
+		clipboard_data->size = size;
 	} else {
 		ptr = (char *)clipboard_data->data + size;
 	}
